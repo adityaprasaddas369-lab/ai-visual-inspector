@@ -2,11 +2,11 @@
 
 
 
-An end-to-end industrial computer vision system for
+An end-to-end industrial computer vision system for automated
 
-automated manufacturing defect detection using PyTorch,
+manufacturing defect detection using PyTorch, ResNet18,
 
-transfer learning, explainable AI, Streamlit and FastAPI.
+Explainable AI, Streamlit and FastAPI.
 
 
 
@@ -14,17 +14,43 @@ transfer learning, explainable AI, Streamlit and FastAPI.
 
 
 
-AI Visual Inspector classifies metal casting components
+AI Visual Inspector classifies manufactured metal casting
 
-as acceptable or defective. The system combines deep
-
-learning, model benchmarking, explainable predictions
-
-and an interactive inspection interface.
+components as acceptable or defective.
 
 
 
-\## Key Results
+The project combines deep learning, transfer learning,
+
+model benchmarking, explainable predictions, an interactive
+
+dashboard and REST API engineering.
+
+
+
+\## Key Achievements
+
+
+
+\- 92.82% independent test accuracy
+
+\- 95.73% defect detection recall
+
+\- 92.45% macro F1 score
+
+\- 0.9783 ROC-AUC
+
+\- 82.14% reduction in missed defects compared with the CNN baseline
+
+\- Seven successfully passed automated API tests
+
+\- CPU-based model training and inference
+
+\- Interactive Grad-CAM visual explanations
+
+
+
+\## Model Performance
 
 
 
@@ -50,6 +76,8 @@ Evaluated on 195 held-out test images.
 
 | Missed Defects | 28 | 5 |
 
+| False Positive Alarms | 7 | 9 |
+
 
 
 ResNet18 achieved a 10.77 percentage-point improvement
@@ -72,17 +100,17 @@ flowchart TD
 
 &#x20;   B --> C\[SHA-256 Duplicate Checking]
 
-&#x20;   C --> D\[Stratified Train Validation Test Split]
+&#x20;   C --> D\[Stratified Dataset Splitting]
 
-&#x20;   D --> E\[Custom CNN]
+&#x20;   D --> E\[Custom CNN Training]
 
-&#x20;   D --> F\[Pretrained ResNet18]
+&#x20;   D --> F\[ResNet18 Transfer Learning]
 
-&#x20;   E --> G\[Independent Evaluation]
+&#x20;   E --> G\[Independent Model Evaluation]
 
 &#x20;   F --> G
 
-&#x20;   F --> H\[Saved ResNet18 Checkpoint]
+&#x20;   F --> H\[Saved Model Checkpoint]
 
 &#x20;   H --> I\[Streamlit Dashboard]
 
@@ -96,11 +124,51 @@ flowchart TD
 
 
 
+\## Technology Stack
+
+
+
+| Category | Technology |
+
+|---|---|
+
+| Programming | Python 3.12 |
+
+| Deep Learning | PyTorch, TorchVision |
+
+| Computer Vision | CNN, ResNet18 |
+
+| Machine Learning | Scikit-learn |
+
+| Data Processing | NumPy, Pandas |
+
+| Visualisation | Matplotlib |
+
+| Explainable AI | Grad-CAM |
+
+| Frontend | Streamlit |
+
+| Backend | FastAPI |
+
+| API Server | Uvicorn |
+
+| Testing | Pytest, HTTPX |
+
+| Version Control | Git, GitHub |
+
+
+
 \## Dataset
 
 
 
-The project uses 1,300 unique casting component images.
+The project uses 1,300 unique industrial casting component
+
+images, classified into acceptable and defective categories.
+
+
+
+\### Dataset Distribution
 
 
 
@@ -112,13 +180,13 @@ The project uses 1,300 unique casting component images.
 
 | Validation | 78 | 117 | 195 |
 
-| Test | 78 | 117 | 195 |
+| Testing | 78 | 117 | 195 |
 
 | Total | 519 | 781 | 1300 |
 
 
 
-Data preparation includes:
+\### Data Preparation
 
 
 
@@ -130,23 +198,49 @@ Data preparation includes:
 
 \- Fixed random seed of 42
 
+\- RGB image conversion
+
 \- Image resizing to 128 x 128 pixels
 
 \- ImageNet normalisation
 
 
 
-Dataset source and redistribution licence:
-
-to be confirmed before public redistribution.
+\### Dataset Attribution
 
 
 
-\## Machine Learning Approach
+\- Dataset: Casting Product Image Data for Quality Inspection
+
+\- Author: Ravirajsinh Dabhi
+
+\- Source: \[Kaggle Dataset](https://www.kaggle.com/datasets/ravirajsinh45/real-life-industrial-dataset-of-casting-product)
+
+\- Dataset Licence: \[CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)
 
 
 
-\### Custom CNN
+This project is an educational research prototype.
+
+
+
+The original dataset, trained model checkpoints and modified
+
+dataset images are not redistributed in this repository.
+
+
+
+\## Machine Learning Methodology
+
+
+
+\### Custom Convolutional Neural Network
+
+
+
+The baseline model was developed using a custom CNN
+
+architecture consisting of:
 
 
 
@@ -154,81 +248,127 @@ to be confirmed before public redistribution.
 
 \- Batch normalisation
 
+\- ReLU activation
+
 \- Max pooling
 
 \- Adaptive average pooling
 
 \- Dropout regularisation
 
+\- Fully connected classification layers
+
 \- 89,538 trainable parameters
 
 
 
-\### Transfer Learning
+\### ResNet18 Transfer Learning
 
 
 
-\- Pretrained ResNet18 backbone
+The improved model uses a pretrained ResNet18 architecture.
 
-\- Frozen feature extractor
+
+
+\- ImageNet-pretrained feature extractor
+
+\- Frozen backbone
 
 \- 512-dimensional feature vectors
 
-\- Trainable binary classification head
+\- Binary classification head
 
 \- 1,026 trainable classifier parameters
 
-\- Adam optimisation
+\- Adam optimiser
+
+\- Cross-entropy loss
 
 \- Best checkpoint selected using validation macro F1
 
 
 
-\## Explainable AI
+\## Explainable Artificial Intelligence
 
 
 
-Grad-CAM visualises image regions influencing the
+Grad-CAM generates heatmaps highlighting image regions
 
-predicted class.
-
-
-
-The system generates explanations for:
+that influence the predicted classification.
 
 
 
-\- True positives
-
-\- True negatives
-
-\- False positives
-
-\- False negatives
+The explainability module examines four prediction cases:
 
 
 
-\## Interactive Dashboard
+1\. True Positive
+
+2\. True Negative
+
+3\. False Positive
+
+4\. False Negative
 
 
 
-The Streamlit application supports:
+This helps investigate model behaviour and understand
+
+potential prediction errors.
 
 
 
-\- Single-image inspection
+Grad-CAM visualisations indicate influential regions,
 
-\- Binary defect classification
-
-\- Model confidence scores
-
-\- Grad-CAM heatmaps
-
-\- Provisional low-confidence review warnings
+rather than verified defect boundaries.
 
 
 
-\## REST API
+\## Interactive Streamlit Dashboard
+
+
+
+The visual inspection dashboard provides:
+
+
+
+\- Single-image upload
+
+\- Automated defect classification
+
+\- Prediction confidence
+
+\- Estimated defect probability
+
+\- Original image visualisation
+
+\- Grad-CAM heatmap
+
+\- Heatmap overlay
+
+\- Provisional low-confidence manual review warnings
+
+\- Model evaluation statistics
+
+
+
+The dashboard runs locally on CPU hardware.
+
+
+
+\## FastAPI REST API
+
+
+
+The trained model is exposed through a REST API,
+
+allowing other applications to access its prediction
+
+functionality.
+
+
+
+\### Available Endpoints
 
 
 
@@ -238,13 +378,13 @@ The Streamlit application supports:
 
 | GET | / | Service information |
 
-| GET | /health | Health check |
+| GET | /health | Model health check |
 
 | POST | /predict | Image classification |
 
 
 
-Example request:
+\### Example API Request
 
 
 
@@ -258,13 +398,61 @@ curl -X POST http://localhost:8000/predict \\
 
 
 
-The API also reports request processing time.
+\### Example API Response
 
 
 
-One local CPU demonstration completed in 495.85 ms.
+The following response was observed during a local test:
 
-This is an individual measurement, not a latency benchmark.
+
+
+```json
+
+{
+
+&#x20; "filename": "defective\_sample.jpg",
+
+&#x20; "prediction": "Defective",
+
+&#x20; "class\_id": 1,
+
+&#x20; "confidence": 0.9985,
+
+&#x20; "defect\_probability": 0.9985,
+
+&#x20; "manual\_review\_recommended": false,
+
+&#x20; "processing\_time\_ms": 495.85,
+
+&#x20; "model": "ResNet18"
+
+}
+
+```
+
+
+
+The API includes:
+
+
+
+\- Image input validation
+
+\- File-size restrictions
+
+\- Invalid file rejection
+
+\- JSON prediction responses
+
+\- Request processing-time measurement
+
+\- Manual review recommendations
+
+
+
+The reported 495.85 ms processing time comes from one
+
+local CPU request, not a comprehensive latency benchmark.
 
 
 
@@ -272,51 +460,101 @@ This is an individual measurement, not a latency benchmark.
 
 
 
-All seven API tests passed locally:
+All seven automated API tests passed successfully.
 
 
 
-\- Service endpoint
+| Test | Result |
 
-\- Health check
+|---|---|
 
-\- Valid image processing
+| Home Endpoint | Passed |
 
-\- Invalid image rejection
+| Health Check | Passed |
 
-\- Missing file handling
+| Valid Image Prediction | Passed |
 
-\- Oversized file rejection
+| Invalid Image Rejection | Passed |
 
-\- Prediction reproducibility
+| Missing File Handling | Passed |
+
+| Oversized File Rejection | Passed |
+
+| Prediction Reproducibility | Passed |
 
 
 
-\## Technology Stack
+These tests verify API functionality and input handling.
+
+Predictive accuracy is evaluated separately using held-out
+
+test images.
 
 
 
-\- Python 3.12
+\## Repository Structure
 
-\- PyTorch
 
-\- TorchVision
 
-\- ResNet18
+```text
 
-\- Scikit-learn
+ai-visual-inspector/
 
-\- NumPy
+|
 
-\- Pandas
+|-- prepare\_data.py
 
-\- Matplotlib
+|-- models.py
 
-\- Streamlit
+|-- train.py
 
-\- FastAPI
+|-- train\_resnet.py
 
-\- Pytest
+|-- evaluate.py
+
+|-- gradcam.py
+
+|-- app.py
+
+|-- api.py
+
+|-- test\_api.py
+
+|-- requirements.txt
+
+|-- requirements-torch.txt
+
+|-- README.md
+
+|-- .gitignore
+
+|
+
+|-- results/
+
+|   |-- cnn\_training.csv
+
+|   |-- resnet\_training.csv
+
+|   |-- test\_comparison.csv
+
+|   |-- CNN\_predictions.csv
+
+|   |-- ResNet18\_predictions.csv
+
+|   |-- CNN\_confusion\_matrix.png
+
+|   |-- ResNet18\_confusion\_matrix.png
+
+|   |-- roc\_comparison.png
+
+```
+
+
+
+The dataset and trained checkpoints are generated or
+
+obtained locally and excluded from version control.
 
 
 
@@ -324,7 +562,23 @@ All seven API tests passed locally:
 
 
 
-Clone the repository and create a virtual environment.
+\### Clone the Repository
+
+
+
+```powershell
+
+git clone https://github.com/adityaprasaddas369-lab/ai-visual-inspector.git
+
+
+
+cd ai-visual-inspector
+
+```
+
+
+
+\### Create a Virtual Environment
 
 
 
@@ -332,7 +586,15 @@ Clone the repository and create a virtual environment.
 
 python -m venv .venv
 
+```
 
+
+
+\### Install Dependencies
+
+
+
+```powershell
 
 .\\.venv\\Scripts\\python.exe -m pip install -r requirements-torch.txt
 
@@ -348,9 +610,9 @@ python -m venv .venv
 
 
 
-Obtain the original dataset from its authorised source
+Download the dataset from its authorised Kaggle source
 
-and extract it into the following structure:
+and extract it into the following directory structure:
 
 
 
@@ -370,7 +632,7 @@ data/
 
 
 
-Prepare the dataset:
+\### Prepare the Dataset
 
 
 
@@ -382,7 +644,7 @@ Prepare the dataset:
 
 
 
-Train the models:
+\### Train the Custom CNN
 
 
 
@@ -390,13 +652,23 @@ Train the models:
 
 .\\.venv\\Scripts\\python.exe train.py
 
+```
+
+
+
+\### Train ResNet18
+
+
+
+```powershell
+
 .\\.venv\\Scripts\\python.exe train\_resnet.py
 
 ```
 
 
 
-Evaluate the models and generate explanations:
+\### Evaluate Both Models
 
 
 
@@ -404,13 +676,23 @@ Evaluate the models and generate explanations:
 
 .\\.venv\\Scripts\\python.exe evaluate.py
 
+```
+
+
+
+\### Generate Grad-CAM Explanations
+
+
+
+```powershell
+
 .\\.venv\\Scripts\\python.exe gradcam.py
 
 ```
 
 
 
-Launch the dashboard:
+\### Launch the Interactive Dashboard
 
 
 
@@ -422,19 +704,35 @@ Launch the dashboard:
 
 
 
-Launch the API:
+Dashboard URL:
+
+
+
+http://localhost:8501
+
+
+
+\### Launch the REST API
 
 
 
 ```powershell
 
-.\\.venv\\Scripts\\python.exe -m uvicorn api:app --port 8000
+.\\.venv\\Scripts\\python.exe -m uvicorn api:app --host 127.0.0.1 --port 8000
 
 ```
 
 
 
-Run the automated tests:
+Interactive API Documentation:
+
+
+
+http://localhost:8000/docs
+
+
+
+\### Run Automated Tests
 
 
 
@@ -446,7 +744,11 @@ Run the automated tests:
 
 
 
-\## Evaluation Visualisations
+\## Performance Visualisations
+
+
+
+\### Custom CNN Confusion Matrix
 
 
 
@@ -454,11 +756,47 @@ Run the automated tests:
 
 
 
+\### ResNet18 Confusion Matrix
+
+
+
 !\[ResNet18 Confusion Matrix](results/ResNet18\_confusion\_matrix.png)
 
 
 
+\### ROC-AUC Comparison
+
+
+
 !\[ROC Curve Comparison](results/roc\_comparison.png)
+
+
+
+\## Real-World Applications
+
+
+
+Potential applications include:
+
+
+
+\- Manufacturing quality inspection
+
+\- Industrial computer vision
+
+\- Automated defect screening
+
+\- Production-line monitoring
+
+\- Human-assisted quality control
+
+\- Manufacturing process optimisation
+
+
+
+These are potential applications, not verified production
+
+deployments.
 
 
 
@@ -468,25 +806,25 @@ Run the automated tests:
 
 \- Evaluated on a single dataset.
 
-\- Exact duplicate checking does not eliminate all
+\- Exact duplicate checking does not eliminate all potential
 
-&#x20; possible near-duplicate or component-level leakage.
+&#x20; near-duplicate or component-level data leakage.
 
-\- Model probabilities are not calibrated.
+\- Model confidence scores are not calibrated.
 
-\- Grad-CAM indicates influential regions rather than
+\- Grad-CAM does not guarantee precise defect localisation.
 
-&#x20; verified defect boundaries.
+\- The 80% confidence warning threshold is provisional.
 
-\- No external industrial validation has been performed.
+\- External industrial validation has not been performed.
 
-\- Docker deployment remains planned.
+\- Docker containerisation and cloud deployment remain planned.
 
 
 
-This application is a research prototype and not a
+This system is a research prototype and should not replace
 
-certified industrial quality-control system.
+certified industrial inspection procedures.
 
 
 
@@ -500,11 +838,19 @@ certified industrial quality-control system.
 
 \- Out-of-distribution detection
 
+\- Advanced defect localisation
+
+\- Additional model benchmarking
+
 \- External dataset evaluation
 
-\- Docker deployment
+\- Docker containerisation
 
-\- Cloud hosting and monitoring
+\- Cloud deployment
+
+\- Continuous integration and deployment
+
+\- Production monitoring and model drift detection
 
 
 
@@ -512,29 +858,31 @@ certified industrial quality-control system.
 
 
 
-Aditya Prasad Das
+\*\*Aditya Prasad Das\*\*
 
 
 
 MSc Artificial Intelligence
 
-University of Bristol, United Kingdom
+
+
+Interests: Artificial Intelligence, Machine Learning,
+
+Deep Learning, Computer Vision and AI Engineering.
 
 
 
-GitHub:
-
-https://github.com/adityaprasaddas369-lab
+\### Connect With Me
 
 
 
-LinkedIn:
+\- \[GitHub](https://github.com/adityaprasaddas369-lab)
 
-https://www.linkedin.com/in/aditya-prasad-330845255/
+\- \[LinkedIn](https://www.linkedin.com/in/aditya-prasad-330845255/)
+
+\- \[Portfolio](https://adityaprasaddas369-lab.github.io/)
 
 
 
-Portfolio:
-
-https://adityaprasaddas369-lab.github.io/
+\---
 
